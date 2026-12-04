@@ -124,5 +124,18 @@
   "range-calendar",
   "self-powered-gauge",
   "status-panel",
-  "usage-meter"
+  "usage-meter",
+  "closing-plasma",
+  "dither-gradient",
+  "fisheye-infinite-grid",
+  "image-ripple-effect",
+  "infinite-image-field",
+  "liquid-blob",
+  "magnet-lines",
+  "matrix-rain",
+  "noise-texture",
+  "particle-galaxy",
+  "pixel-canvas",
+  "pixel-image-trail",
+  "pixel-wave"
 ]
