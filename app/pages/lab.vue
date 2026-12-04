@@ -1,38 +1,128 @@
 <script setup lang="ts">
-  // Temporary page: hero background candidates, side by side, each under the
-  // real headline so they can be judged in place. Remove once one is chosen.
-  import Threads from '@registry/new-york/threads/Threads.vue';
-  import Topography from '@registry/new-york/topography/Topography.vue';
+  // Temporary page: variations of option C (a fluid you stir with the cursor),
+  // each under the real headline so they can be judged in place. Remove once
+  // one is chosen for the hero.
   import LiquidEther from '@registry/new-york/liquid-ether/LiquidEther.vue';
-  import Silk from '@registry/new-york/silk/Silk.vue';
-  import Antigravity from '@registry/new-york/antigravity/Antigravity.vue';
+  import SplashCursor from '@registry/new-york/splash-cursor/SplashCursor.vue';
+  import Ferrofluid from '@registry/new-york/ferrofluid/Ferrofluid.vue';
 
   useHead({ title: 'Hero backgrounds · Vitrine', meta: [{ name: 'robots', content: 'noindex' }] });
 
   const { find } = useCatalog();
   const colorMode = useColorMode();
   const light = computed(() => colorMode.value === 'light');
-  const ink = computed(() => (light.value ? '#1d1b17' : '#ece8e0'));
-  const cobalt = computed(() => (light.value ? '#2b36e8' : '#8f98ff'));
 
-  const options = [
-    { key: 'A', slug: 'threads', title: 'Threads', note: 'Fine ink threads that drift and part around the cursor. Quiet and editorial.' },
-    { key: 'B', slug: 'topography', title: 'Topography', note: 'Contour lines of a slowly shifting landscape, like an old survey map.' },
-    { key: 'C', slug: 'liquid-ether', title: 'Liquid Ether', note: 'A soft fluid of cobalt ink you can stir with the cursor. The most playful.' },
-    { key: 'D', slug: 'silk', title: 'Silk', note: 'Slow folds of silk catching a cobalt sheen. Calm and luxurious.' },
-    { key: 'E', slug: 'antigravity', title: 'Current: Antigravity', note: 'What the hero uses now, for comparison.' },
-  ].map((o) => ({ ...o, item: find(o.slug) }));
+  const options = computed(() => {
+    const L = light.value;
+    return [
+      {
+        key: 'C',
+        title: 'Liquid Ether · Cobalt',
+        note: 'The one you picked: a cobalt fluid that drifts on its own and follows the cursor.',
+        slug: 'liquid-ether',
+        is: LiquidEther,
+        props: {
+          colors: L ? ['#2b36e8', '#7c84ff', '#c7cbff'] : ['#4b56ff', '#8f98ff', '#ece8e0'],
+          lightMode: L,
+          autoDemo: true,
+          autoSpeed: 0.45,
+          autoIntensity: 2,
+        },
+      },
+      {
+        key: 'C1',
+        title: 'Ink Wash',
+        note: 'Pure ink, no colour: long, soft trails like ink spreading in water. The most understated.',
+        slug: 'liquid-ether',
+        is: LiquidEther,
+        props: {
+          colors: L ? ['#1d1b17', '#4a463f', '#9a958a'] : ['#ece8e0', '#b8b2a6', '#6f6a60'],
+          lightMode: L,
+          persistence: 0.9,
+          cursorSize: 140,
+          mouseForce: 16,
+          autoDemo: true,
+          autoSpeed: 0.35,
+          autoIntensity: 1.8,
+        },
+      },
+      {
+        key: 'C2',
+        title: 'Ink & Ember',
+        note: 'Cobalt meeting a warm amber, so the swirls glow where the two colours mix.',
+        slug: 'liquid-ether',
+        is: LiquidEther,
+        props: {
+          colors: L ? ['#2b36e8', '#ff8a3d', '#ffd6a5'] : ['#6f78ff', '#ff9b57', '#ffe2c2'],
+          lightMode: L,
+          intensity: 1.15,
+          autoDemo: true,
+          autoSpeed: 0.5,
+          autoIntensity: 2.2,
+        },
+      },
+      {
+        key: 'C3',
+        title: 'Slow Smoke',
+        note: 'Thick and slow: big cursor, long memory, lazy curls of cobalt and violet smoke.',
+        slug: 'liquid-ether',
+        is: LiquidEther,
+        props: {
+          colors: L ? ['#2b36e8', '#6a3fd6', '#c3b5ff'] : ['#5560ff', '#9a7bff', '#d9d0ff'],
+          lightMode: L,
+          persistence: 0.96,
+          cursorSize: 190,
+          mouseForce: 26,
+          resolution: 0.6,
+          autoDemo: true,
+          autoSpeed: 0.25,
+          autoIntensity: 1.6,
+        },
+      },
+      {
+        key: 'C4',
+        title: 'Splash Cursor',
+        note: 'Quiet until you move: every stroke of the cursor splashes a swirl of fluid that fades away.',
+        slug: 'splash-cursor',
+        is: SplashCursor,
+        props: {
+          colors: L ? ['#2b36e8', '#5a63ff', '#8f98ff'] : ['#4b56ff', '#8f98ff', '#ece8e0'],
+          rainbow: false,
+          contained: true,
+          theme: L ? 'light' : 'dark',
+          swirl: 8,
+          glow: 0.35,
+          intro: true,
+        },
+      },
+      {
+        key: 'C5',
+        title: 'Ferrofluid',
+        note: 'A magnetic liquid metal that rises into spikes and leans toward the cursor.',
+        slug: 'ferrofluid',
+        is: Ferrofluid,
+        props: {
+          colors: L ? ['#7c84ff', '#2b36e8', '#141a8f'] : ['#dfe2ff', '#8f98ff', '#4b56ff'],
+          lightMode: L,
+          mouseInteraction: true,
+          clickPulse: true,
+          speed: 0.6,
+          opacity: 1,
+        },
+      },
+    ].map((o) => ({ ...o, item: find(o.slug) }));
+  });
 </script>
 
 <template>
   <div class="mx-auto max-w-[1400px] px-5 pt-12 pb-40 sm:px-8">
-    <p class="label text-muted-foreground">Test page</p>
+    <p class="label text-muted-foreground">Test page · round 2</p>
     <h1 class="mt-3 font-serif text-5xl leading-none tracking-[-0.02em] sm:text-6xl">
-      Pick a hero <em class="text-brand">background</em>
+      Variations of <em class="text-brand">C</em>
     </h1>
     <p class="mt-4 max-w-2xl text-muted-foreground">
-      Each option runs under the real headline. Move your cursor over them, try light and dark
-      mode, and tell me the letter you like.
+      All of these react to the cursor. Move over each one, click inside it, and try light
+      and dark mode. Tell me the ones you like, then the one for the hero.
     </p>
 
     <div class="mt-10 space-y-10">
@@ -43,56 +133,13 @@
             <span class="font-serif text-2xl">{{ o.title }}</span>
             <span v-if="o.item" class="label text-muted-foreground">No. {{ o.item.code.slice(1) }}</span>
           </p>
-          <p class="text-sm text-muted-foreground">{{ o.note }}</p>
+          <p class="max-w-xl text-sm text-muted-foreground">{{ o.note }}</p>
         </div>
 
         <div class="relative isolate h-[min(620px,72vh)] overflow-hidden rounded-[22px] border border-border bg-background">
           <ClientOnly>
             <div class="absolute inset-0 -z-10">
-              <Threads
-                v-if="o.slug === 'threads'"
-                :color="ink"
-                :accent-color="cobalt"
-                :line-count="42"
-                :amplitude="1.1"
-                :speed="0.5"
-                :thickness="0.9"
-                :opacity="light ? 0.75 : 0.85"
-                enable-mouse-interaction
-              />
-              <Topography
-                v-else-if="o.slug === 'topography'"
-                :color="cobalt"
-                :line-count="38"
-                :speed="0.35"
-                :opacity="light ? 0.7 : 0.85"
-                mouse-interaction
-              />
-              <LiquidEther
-                v-else-if="o.slug === 'liquid-ether'"
-                :colors="light ? ['#2b36e8', '#7c84ff', '#c7cbff'] : ['#4b56ff', '#8f98ff', '#ece8e0']"
-                :light-mode="light"
-                auto-demo
-                :auto-speed="0.45"
-                :auto-intensity="2"
-              />
-              <Silk
-                v-else-if="o.slug === 'silk'"
-                :color="light ? '#d8d2c4' : '#17171d'"
-                :sheen-color="cobalt"
-                :speed="0.6"
-                :light-mode="light"
-                mouse-interaction
-              />
-              <Antigravity
-                v-else
-                :colors="light ? ['#2b36e8', '#1d1b17', '#6f78ff', '#8a8578'] : ['#8f98ff', '#ece8e0', '#4b56ff', '#b8b2a6']"
-                :count="1700"
-                :particle-size="0.8"
-                :rotation-speed="0.35"
-                :ambient="light ? 0.42 : 0.36"
-                :light-mode="light"
-              />
+              <component :is="o.is" v-bind="o.props" class="absolute inset-0 size-full" />
             </div>
           </ClientOnly>
 
