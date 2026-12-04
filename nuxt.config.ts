@@ -26,10 +26,13 @@ export default defineNuxtConfig({
     clientBundle: { scan: true, sizeLimitKb: 1024 },
   },
 
+  // Every visit opens in dark mode. A switch to light is kept only for the
+  // current tab (session storage), so the next visit starts dark again.
   colorMode: {
     preference: 'dark',
     fallback: 'dark',
     classSuffix: '',
+    storage: 'sessionStorage',
   },
 
   // main.css imports site.css, so Tailwind sees the showroom's tokens too.
@@ -74,7 +77,13 @@ export default defineNuxtConfig({
     },
   },
 
+  // Each deploy gets its own asset folder. Some lazy chunks keep the same
+  // file name between builds while their content changes; with Vercel's
+  // year-long immutable cache a browser could then load an old chunk that
+  // pulls in an old stylesheet and breaks the layout. A fresh folder per
+  // build means a new deploy never reuses a cached file.
   app: {
+    buildAssetsDir: `/_nuxt/${(process.env.VERCEL_GIT_COMMIT_SHA || Date.now().toString(36)).slice(0, 8)}/`,
     head: {
       title: 'Vitrine — a cabinet of moving interfaces',
       htmlAttrs: { lang: 'en' },

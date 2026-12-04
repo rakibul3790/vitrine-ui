@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { useIntersectionObserver } from '@vueuse/core';
   import LiquidEther from '@registry/new-york/liquid-ether/LiquidEther.vue';
 
   const { catalog, find } = useCatalog();
@@ -6,23 +7,43 @@
   const light = computed(() => colorMode.value === 'light');
   const ink = find('liquid-ether');
 
-  // Ink wash: a monochrome fluid that drifts on its own and follows the
+  // Midnight Smoke: deep blue ink that drifts on its own and follows the
   // cursor, leaving long soft trails like ink spreading in water.
   const inkColors = computed(() =>
-    light.value ? ['#1d1b17', '#4a463f', '#9a958a'] : ['#ece8e0', '#b8b2a6', '#6f6a60'],
+    light.value ? ['#1b2a8f', '#2b36e8', '#9aa6ff'] : ['#1b2a8f', '#4b56ff', '#a9b8ff'],
   );
 
   const stats = computed(() => [
     { value: catalog.total, label: 'Exhibits' },
     { value: catalog.categories.length, label: 'Rooms' },
     { value: catalog.ready, label: 'Live previews' },
-    { value: '#001', label: 'Permanent numbers' },
+    { value: '#001', label: 'Numbered' },
   ]);
+
+  // The numbers count up once, the first time the row comes into view.
+  const statsRow = useTemplateRef<HTMLElement>('statsRow');
+  const progress = ref(0);
+  const { stop } = useIntersectionObserver(statsRow, ([e]) => {
+    if (!e?.isIntersecting) return;
+    stop();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      progress.value = 1;
+      return;
+    }
+    const start = performance.now();
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / 1400);
+      progress.value = 1 - Math.pow(1 - t, 3);
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+  const shown = (v: number | string) => (typeof v === 'number' ? Math.round(v * progress.value) : v);
 </script>
 
 <template>
   <section id="hero" class="@container relative isolate flex min-h-[calc(100dvh-4rem)] flex-col overflow-hidden border-b border-border">
-    <!-- Ink that drifts on its own and follows the cursor; the head sits above it -->
+    <!-- Blue ink that drifts on its own and follows the cursor; the head sits above it -->
     <ClientOnly>
       <div
         class="absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black,black_75%,transparent)]"
@@ -32,23 +53,26 @@
           class="absolute inset-0 size-full"
           :colors="inkColors"
           :light-mode="light"
-          :persistence="0.9"
-          :cursor-size="140"
-          :mouse-force="16"
+          :persistence="0.96"
+          :cursor-size="190"
+          :mouse-force="26"
+          :resolution="0.6"
           :auto-demo="true"
-          :auto-speed="0.35"
-          :auto-intensity="1.8"
+          :auto-speed="0.25"
+          :auto-intensity="1.6"
         />
+        <!-- A soft wash behind the text so it stays easy to read on the ink -->
+        <div class="absolute inset-0 hidden bg-[linear-gradient(to_right,var(--background)_0%,color-mix(in_oklab,var(--background)_55%,transparent)_34%,transparent_58%)] @5xl:block"></div>
       </div>
       <div class="pointer-events-none absolute inset-0 mx-auto hidden max-w-[1400px] @5xl:block">
-        <div class="pointer-events-auto absolute top-[6%] right-0 bottom-[10%] w-[46%]">
+        <div class="pointer-events-auto absolute top-[7%] right-[4%] bottom-[11%] w-[42%]">
           <HeroHead />
         </div>
       </div>
     </ClientOnly>
 
-    <div class="pointer-events-none mx-auto flex w-full max-w-[1400px] flex-1 flex-col items-center justify-center px-5 pt-16 pb-24 text-center sm:px-8 @5xl:items-start @5xl:text-left">
-      <div class="pointer-events-auto flex flex-col items-center @5xl:max-w-[54%] @5xl:items-start">
+    <div class="pointer-events-none mx-auto flex w-full max-w-[1400px] flex-1 flex-col items-center justify-center px-5 pt-16 pb-24 text-center sm:px-8 @5xl:items-start @5xl:pl-[clamp(3rem,6vw,6.5rem)] @5xl:text-left">
+      <div class="pointer-events-auto flex flex-col items-center @5xl:max-w-[50%] @5xl:items-start">
       <p v-reveal class="label flex items-center gap-3 rounded-full border border-border bg-background/60 px-3.5 py-1.5 text-muted-foreground backdrop-blur-md">
         <span class="size-1.5 rounded-full bg-brand"></span>
         <span>Vol. 01</span>
@@ -85,31 +109,32 @@
         </NuxtLink>
       </div>
 
-      <dl v-reveal="340" class="mt-16 grid w-full max-w-3xl @5xl:mt-14 @5xl:max-w-xl grid-cols-2 overflow-hidden rounded-2xl border border-border bg-background/55 backdrop-blur-md sm:grid-cols-4">
+      <dl
+        ref="statsRow"
+        v-reveal="340"
+        class="mt-16 grid w-full max-w-2xl grid-cols-2 gap-y-7 border-t border-foreground/15 pt-6 sm:grid-cols-4 @5xl:mt-14 @5xl:max-w-[38rem]"
+      >
         <div
           v-for="(s, i) in stats"
           :key="s.label"
           :class="[
-            'flex flex-col items-center gap-1 px-4 py-4',
-            i > 0 ? 'sm:border-l sm:border-border' : '',
-            i % 2 === 1 ? 'max-sm:border-l max-sm:border-border' : '',
-            i > 1 ? 'max-sm:border-t max-sm:border-border' : '',
+            'flex flex-col items-center px-3 @5xl:items-start @5xl:px-5',
+            i % 2 === 1 ? 'border-l border-foreground/10' : '',
+            i === 2 ? 'sm:border-l sm:border-foreground/10' : '',
+            i === 0 ? '@5xl:pl-0' : '',
           ]"
         >
-          <dt class="order-2 label text-muted-foreground">{{ s.label }}</dt>
-          <dd class="order-1 font-serif text-3xl leading-none text-foreground tabular-nums">{{ s.value }}</dd>
+          <dt class="order-2 mt-2.5 flex items-center gap-2 font-mono text-[10.5px] tracking-[0.12em] whitespace-nowrap text-muted-foreground uppercase">
+            <span class="text-brand">{{ String(i + 1).padStart(2, '0') }}</span>
+            {{ s.label }}
+          </dt>
+          <dd class="order-1 font-serif text-[2.75rem] leading-[0.85] tracking-[-0.02em] text-foreground tabular-nums">
+            {{ shown(s.value) }}
+          </dd>
         </div>
       </dl>
       </div>
     </div>
-
-    <!-- A small note on what the cursor does -->
-    <p
-      class="pointer-events-none absolute top-6 right-5 hidden items-center gap-2 rounded-full border border-border/70 bg-background/55 px-3 py-1.5 font-mono text-[11px] tracking-wide text-muted-foreground backdrop-blur-md sm:right-8 lg:flex"
-    >
-      <Icon name="lucide:mouse-pointer-2" class="size-3" />
-      Move the cursor to stir the ink · hover the head to colour it
-    </p>
 
     <!-- Scroll cue -->
     <a
