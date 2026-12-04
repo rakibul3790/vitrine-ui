@@ -21,7 +21,7 @@
 </script>
 
 <template>
-  <section class="relative isolate overflow-hidden border-b border-border">
+  <section id="hero" class="relative isolate flex min-h-[calc(100dvh-4rem)] flex-col overflow-hidden border-b border-border">
     <!-- Always-moving particle field; the ring follows the cursor -->
     <ClientOnly>
       <div
@@ -56,26 +56,26 @@
       </div>
     </ClientOnly>
 
-    <div class="mx-auto flex min-h-[min(760px,calc(100dvh-4rem))] max-w-[1400px] flex-col items-center justify-center px-5 pt-20 pb-14 text-center sm:px-8">
-      <p class="label flex items-center gap-3 rounded-full border border-border bg-background/60 px-3.5 py-1.5 text-muted-foreground backdrop-blur-md">
+    <div class="mx-auto flex w-full max-w-[1400px] flex-1 flex-col items-center justify-center px-5 pt-16 pb-24 text-center sm:px-8">
+      <p v-reveal class="label flex items-center gap-3 rounded-full border border-border bg-background/60 px-3.5 py-1.5 text-muted-foreground backdrop-blur-md">
         <span class="size-1.5 rounded-full bg-brand"></span>
         <span>Vol. 01</span>
         <span class="h-px w-6 bg-border"></span>
         <span>A personal collection</span>
       </p>
 
-      <h1 class="mt-8 font-serif text-[clamp(3.2rem,8.5vw,8rem)] leading-[0.9] tracking-[-0.03em] text-foreground">
+      <h1 v-reveal="90" class="mt-8 font-serif text-[clamp(3.2rem,8.5vw,8rem)] leading-[0.9] tracking-[-0.03em] text-foreground">
         A cabinet of<br />
         <em class="text-brand">moving</em> interfaces.
       </h1>
 
-      <p class="mx-auto mt-8 max-w-[36rem] text-[17px] leading-relaxed text-muted-foreground">
+      <p v-reveal="180" class="mx-auto mt-8 max-w-[36rem] text-[17px] leading-relaxed text-muted-foreground">
         {{ catalog.total }} animated components, each catalogued under its own
-        number. Browse the rooms, keep what you like, and hand the numbers to
-        Claude when you build.
+        number. Browse the rooms, keep what you like, and copy one prompt that
+        any AI can follow to build them into your project.
       </p>
 
-      <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
+      <div v-reveal="260" class="mt-10 flex flex-wrap items-center justify-center gap-3">
         <a
           href="#showroom"
           class="inline-flex h-12 items-center gap-2 rounded-full bg-foreground px-6 text-sm font-medium text-background shadow-[0_10px_30px_-12px_rgb(0_0_0/0.5)] transition hover:opacity-90 active:scale-[0.98]"
@@ -93,7 +93,7 @@
         </NuxtLink>
       </div>
 
-      <dl class="mt-16 grid w-full max-w-3xl grid-cols-2 overflow-hidden rounded-2xl border border-border bg-background/55 backdrop-blur-md sm:grid-cols-4">
+      <dl v-reveal="340" class="mt-16 grid w-full max-w-3xl grid-cols-2 overflow-hidden rounded-2xl border border-border bg-background/55 backdrop-blur-md sm:grid-cols-4">
         <div
           v-for="(s, i) in stats"
           :key="s.label"
@@ -109,5 +109,17 @@
         </div>
       </dl>
     </div>
+
+    <!-- Scroll cue -->
+    <a
+      href="#showroom"
+      class="group absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-muted-foreground transition hover:text-foreground"
+      aria-label="Scroll to the showroom"
+    >
+      <span class="label">Scroll</span>
+      <span class="relative h-10 w-px overflow-hidden bg-border">
+        <span class="scroll-cue absolute inset-x-0 top-0 h-1/2 bg-foreground"></span>
+      </span>
+    </a>
   </section>
 </template>

@@ -4,15 +4,6 @@ import type { CatalogItem } from './use-catalog';
 // Picked component numbers, kept in this browser only.
 const picks = useLocalStorage<number[]>('myui:picks', []);
 
-/** The text pasted into a chat with Claude to use these components. */
-export function claudePrompt(items: Pick<CatalogItem, 'code' | 'slug'>[]): string {
-  if (!items.length) return '';
-  const list = items.map((c) => `${c.code} (${c.slug})`).join(', ');
-  return items.length === 1
-    ? `Use component ${list} from my Vitrine library.`
-    : `Use components ${list} from my Vitrine library.`;
-}
-
 export function usePicks() {
   const { byId } = useCatalog();
   const { copy, copied } = useClipboard({ copiedDuring: 1600, legacy: true });
@@ -37,9 +28,14 @@ export function usePicks() {
     picks.value = [];
   }
 
-  function copyAll() {
-    return copy(claudePrompt(items.value));
+  /** The prompt for every pick, with any settings tuned on their pages. */
+  function prompt() {
+    return buildPrompt(items.value, { usage: tunedCode.value });
   }
 
-  return { picks, items, has, toggle, remove, clear, copyAll, copied };
+  async function copyAll() {
+    return copy(await prompt());
+  }
+
+  return { picks, items, has, toggle, remove, clear, copyAll, copied, prompt };
 }

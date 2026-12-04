@@ -137,6 +137,27 @@ function analyse(slug) {
   };
 }
 
+// Shared folders (registryDependencies) bring their own packages, helpers and
+// further shared folders; fold them in so one entry lists everything needed.
+function withSharedDeps(source) {
+  if (!source) return source;
+  const seen = new Set(source.internal);
+  const queue = [...source.internal];
+  const npm = new Set(source.npm);
+  const local = new Set(source.local);
+  while (queue.length) {
+    const name = queue.shift();
+    const dep = analyse(name);
+    if (!dep) continue;
+    dep.npm.forEach((p) => npm.add(p));
+    dep.local.forEach((l) => local.add(l));
+    for (const next of dep.internal) {
+      if (!seen.has(next)) { seen.add(next); queue.push(next); }
+    }
+  }
+  return { ...source, npm: [...npm].sort(), local: [...local].sort(), internal: [...seen].sort() };
+}
+
 // ---------------------------------------------------------------------------
 
 const catalogPath = join(root, 'catalog.json');
@@ -159,7 +180,7 @@ for (const cat of CATEGORIES) {
     const docPath = join(docsDir, `${slug}.md`);
     const md = readFileSync(docPath, 'utf8');
     const fm = frontmatter(md);
-    const source = analyse(slug);
+    const source = withSharedDeps(analyse(slug));
     if (!source) problems.push(`${slug}: no registry/new-york/${slug} folder`);
     const demoFile = join(demoDir, `Demo${pascal(slug)}.vue`);
     const hasDemo = existsSync(demoFile);

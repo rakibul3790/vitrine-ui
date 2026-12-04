@@ -6,14 +6,17 @@ number, and a showroom website to browse, preview and pick them.
 - **Showroom:** a grid of every component, grouped into ten rooms, with an
   Index side menu (`Ctrl B`), search by number or name (`Ctrl K`), and live
   previews.
-- **Theater:** click a card for a full-size live preview with controls, props,
-  usage and the full source code.
+- **Theater:** click a card for a full-size live preview with controls. The
+  **Code** tab follows the control panel: change a setting and the usage code
+  updates. Props and the full source files are there too.
 - **Picks:** press **Keep** on any card. Picks gather in the dock at the bottom;
-  **Copy for Claude** copies a line like
-  `Use components #003 (blur-text), #248 (aurora) from my Vitrine library.`
+  **Copy prompt** copies one self-contained prompt for ChatGPT, Claude, Gemini
+  or any other AI. It names each component by number, links to its source in
+  this repository, lists the packages and includes a usage example (with your
+  tuned settings, if you changed any).
 
-Paste that line into a Claude chat that has this repo connected, and Claude
-finds the components in `catalog.json` and adds them to your project
+Paste that prompt into any AI chat and it can add the components to your
+project. Claude with this repo connected can also work from `catalog.json`
 (see `CLAUDE.md`).
 
 ## Run it

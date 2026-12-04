@@ -1,5 +1,6 @@
 <script setup lang="ts">
-  import { onKeyStroke, useClipboard } from '@vueuse/core';
+  import { onKeyStroke, useClipboard, watchDebounced } from '@vueuse/core';
+  import type { ComponentPublicInstance } from 'vue';
 
   const route = useRoute();
   const router = useRouter();
@@ -27,6 +28,9 @@
   provide('component-demo-code', ref(''));
   provide('component-demo-refreshable', ref(false));
   const replayKey = ref(0);
+  // Live usage code, read from the demo as you change its control panel.
+  const demoRef = ref<ComponentPublicInstance | null>(null);
+  const { code: liveCode, changed: tuned, reset: resetTuned } = useLiveCode(item, demoRef);
   const expanded = ref(false);
   const scrollLock = useScrollLock(import.meta.client ? document.body : null);
   watch(expanded, (v) => (scrollLock.value = v));
@@ -50,14 +54,14 @@
   );
 
   // Code tab: one file at a time.
-  const tab = ref<'props' | 'code' | 'usage'>('props');
+  const tab = ref<'live' | 'props' | 'source'>('live');
   const activeFile = ref('');
   const fileSource = ref('');
   watch(
     item,
     (c) => {
       activeFile.value = c?.entry ?? c?.files[0] ?? '';
-      tab.value = c?.props.length ? 'props' : 'usage';
+      tab.value = c?.status === 'ready' || !c?.props.length ? 'live' : 'props';
     },
     { immediate: true },
   );
@@ -71,8 +75,24 @@
   const fileLang = computed(() => (activeFile.value.endsWith('.vue') ? 'vue' : 'typescript'));
   const shortName = (path: string) => path.split('/').slice(3).join('/');
 
-  const prompt = computed(() => (item.value ? claudePrompt([item.value]) : ''));
+  // A prompt for any AI chat. Tuned settings from the panel ride along.
   const { copy, copied } = useClipboard({ copiedDuring: 1600, legacy: true });
+  const prompt = ref('');
+  async function makePrompt() {
+    const c = item.value;
+    if (!c) return '';
+    return buildPrompt([c], { usage: tuned.value && liveCode.value ? { [c.id]: liveCode.value } : undefined });
+  }
+  watchDebounced(
+    () => [item.value?.id, tuned.value, liveCode.value],
+    async () => (prompt.value = await makePrompt()),
+    { debounce: 250, immediate: true },
+  );
+  async function copyPrompt() {
+    copy(await makePrompt());
+  }
+  // Code tab: live code when it can be read, otherwise the docs example.
+  const shownCode = computed(() => liveCode.value ?? usage.value?.code ?? '');
   const install = computed(() =>
     item.value?.dependencies.length ? `npm install ${item.value.dependencies.join(' ')}` : '',
   );
@@ -153,10 +173,11 @@
         <button
           type="button"
           class="flex h-9 items-center gap-1.5 rounded-full bg-foreground px-4 text-sm font-medium text-background transition hover:opacity-90 active:scale-[0.98]"
-          @click="copy(prompt)"
+          title="Copies a prompt for ChatGPT, Claude, Gemini or any other AI"
+          @click="copyPrompt"
         >
           <Icon :name="copied ? 'lucide:check' : 'lucide:copy'" class="size-4" />
-          {{ copied ? 'Copied' : 'Copy for Claude' }}
+          {{ copied ? 'Copied' : 'Copy prompt' }}
         </button>
       </div>
     </div>
@@ -172,7 +193,7 @@
     >
       <template v-if="ready && demo">
         <div :key="`${item.id}-${replayKey}`" class="absolute inset-0 overflow-auto">
-          <component :is="demo" />
+          <component :is="demo" ref="demoRef" />
         </div>
       </template>
       <div v-else class="hatch absolute inset-0 grid place-items-center">
@@ -182,7 +203,7 @@
           </span>
           <p class="text-sm text-muted-foreground">
             The live preview arrives in a later batch. Props, source code and the
-            Claude prompt below already work.
+            AI prompt below already work.
           </p>
         </div>
       </div>
@@ -250,9 +271,9 @@
         <div class="mt-8 flex gap-1 border-b border-border" role="tablist">
           <button
             v-for="t in [
+              { key: 'live', label: 'Code' },
               { key: 'props', label: `Props${item.props.length ? ` (${item.props.length})` : ''}` },
-              { key: 'usage', label: 'Usage' },
-              { key: 'code', label: 'Source code' },
+              { key: 'source', label: 'Source files' },
             ] as const"
             :key="t.key"
             type="button"
@@ -296,9 +317,31 @@
             <p v-else class="text-sm text-muted-foreground">This component takes no props.</p>
           </div>
 
-          <!-- Usage -->
-          <div v-else-if="tab === 'usage'" class="space-y-4">
-            <CodeBlock v-if="usage" :code="usage.code" :lang="usage.lang === 'vue' ? 'vue' : 'typescript'" />
+          <!-- Live code -->
+          <div v-else-if="tab === 'live'" class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p class="flex items-center gap-2 text-sm text-muted-foreground">
+                <template v-if="liveCode">
+                  <span class="relative flex size-2">
+                    <span class="absolute inline-flex size-full animate-ping rounded-full bg-brand opacity-50"></span>
+                    <span class="relative inline-flex size-2 rounded-full bg-brand"></span>
+                  </span>
+                  <span v-if="tuned" class="text-foreground">Updated from your panel settings</span>
+                  <span v-else>Live: change the panel on the stage and this code follows.</span>
+                </template>
+                <template v-else-if="ready">Reading the live demo…</template>
+                <template v-else>Example from the docs. Live code arrives with the live preview.</template>
+              </p>
+              <button
+                v-if="tuned"
+                type="button"
+                class="label rounded-full border border-border px-2.5 py-1 text-muted-foreground transition hover:text-foreground"
+                @click="replayKey++; resetTuned()"
+              >
+                Reset settings
+              </button>
+            </div>
+            <CodeBlock v-if="shownCode" :code="shownCode" lang="vue" />
             <p class="text-sm text-muted-foreground">
               Full notes live in <code class="font-mono text-foreground">{{ item.docs }}</code>.
             </p>
@@ -332,21 +375,20 @@
         <div class="rounded-2xl border border-brand-line bg-brand-soft p-5">
           <p class="flex items-center gap-2 text-sm font-semibold">
             <Icon name="lucide:message-square-quote" class="size-4 text-brand" />
-            Use with Claude
+            Use with any AI
           </p>
           <p class="mt-2 text-sm text-muted-foreground">
-            Paste this in a chat that has your library repo connected.
+            Paste this prompt into ChatGPT, Claude, Gemini or any other assistant.
+            It links to the source and explains every step<template v-if="tuned">, with your panel settings</template>.
           </p>
+          <pre class="no-scrollbar mt-3 max-h-52 overflow-auto rounded-xl border border-border bg-background p-3 font-mono text-[11.5px] leading-relaxed whitespace-pre-wrap text-muted-foreground">{{ prompt }}</pre>
           <button
             type="button"
-            class="mt-3 w-full rounded-xl border border-border bg-background p-3 text-left font-mono text-[13px] leading-relaxed transition hover:border-brand"
-            @click="copy(prompt)"
+            class="mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-foreground text-sm font-medium text-background transition hover:opacity-90 active:scale-[0.99]"
+            @click="copyPrompt"
           >
-            {{ prompt }}
-            <span class="mt-2 flex items-center gap-1.5 font-sans text-xs text-muted-foreground">
-              <Icon :name="copied ? 'lucide:check' : 'lucide:copy'" class="size-3.5" />
-              {{ copied ? 'Copied' : 'Click to copy' }}
-            </span>
+            <Icon :name="copied ? 'lucide:check' : 'lucide:copy'" class="size-4" />
+            {{ copied ? 'Copied' : 'Copy prompt' }}
           </button>
         </div>
 

@@ -105,3 +105,24 @@ html {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* Hero scroll cue: a short line that keeps sliding down. */
+@keyframes scroll-cue {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
+}
+.scroll-cue { animation: scroll-cue 1.8s cubic-bezier(0.6, 0, 0.3, 1) infinite; }
+
+/* Scroll reveal (v-reveal): content rises into place as it enters the view. */
+@keyframes reveal-in {
+  from { opacity: 0; transform: translateY(28px) scale(0.985); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.reveal:not(.is-revealed) { opacity: 0; }
+.reveal.is-revealed {
+  animation: reveal-in 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms) backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal:not(.is-revealed) { opacity: 1; }
+  .reveal.is-revealed, .scroll-cue { animation: none; }
+}

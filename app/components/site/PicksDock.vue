@@ -104,10 +104,11 @@
         <button
           type="button"
           class="flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-foreground px-4 text-sm font-medium text-background transition hover:opacity-90 active:scale-[0.98]"
+          title="Copies one prompt for ChatGPT, Claude, Gemini or any other AI"
           @click="copyAll()"
         >
           <Icon :name="copied ? 'lucide:check' : 'lucide:copy'" class="size-4" />
-          <span class="hidden sm:inline">{{ copied ? 'Copied' : 'Copy for Claude' }}</span>
+          <span class="hidden sm:inline">{{ copied ? 'Copied' : 'Copy prompt' }}</span>
           <span class="sm:hidden">{{ copied ? 'Copied' : 'Copy' }}</span>
         </button>
       </div>

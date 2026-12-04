@@ -76,7 +76,7 @@
     <!-- Rooms -->
     <div
       id="showroom"
-      class="sticky top-16 z-30 scroll-mt-16 border-b border-border/80 bg-background/80 backdrop-blur-xl backdrop-saturate-150"
+      class="sticky top-[var(--header-h)] z-30 scroll-mt-14 border-b border-border/80 bg-background/80 backdrop-blur-xl backdrop-saturate-150 transition-[top] duration-500 ease-[cubic-bezier(.2,.7,.2,1)]"
     >
       <div class="mx-auto flex max-w-[1400px] items-center gap-3 px-5 py-3 sm:px-8">
         <div class="relative flex min-w-0 flex-1 items-center">
@@ -165,7 +165,7 @@
     </div>
 
     <section class="mx-auto max-w-[1400px] px-5 pt-10 pb-40 sm:px-8">
-      <header class="mb-7 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+      <header :key="`${activeCat}-${query}`" v-reveal class="mb-7 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
         <div>
           <p class="label text-muted-foreground">
             <template v-if="query">Search</template>
@@ -202,6 +202,7 @@
             v-for="(item, i) in filtered"
             :key="item.id"
             :item="item"
+            v-reveal="(i % 4) * 70"
             :layout="layoutFor(item, i)"
           />
         </div>

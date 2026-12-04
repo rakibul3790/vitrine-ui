@@ -1,7 +1,14 @@
 <script setup lang="ts">
-  const { items, remove, clear, copyAll, copied } = usePicks();
+  import { watchDebounced } from '@vueuse/core';
+
+  const { items, remove, clear, copyAll, copied, prompt: makePrompt } = usePicks();
   const { category } = useCatalog();
-  const prompt = computed(() => claudePrompt(items.value));
+  const prompt = ref('');
+  watchDebounced(
+    () => [items.value.map((c) => c.id).join(), JSON.stringify(tunedCode.value)],
+    async () => (prompt.value = await makePrompt()),
+    { debounce: 150, immediate: true },
+  );
 
   useHead({ title: 'Your picks · Vitrine' });
 </script>
@@ -17,11 +24,13 @@
       <div class="mt-8 rounded-2xl border border-brand-line bg-brand-soft p-5">
         <p class="flex items-center gap-2 text-sm font-semibold">
           <Icon name="lucide:message-square-quote" class="size-4 text-brand" />
-          Hand these to Claude
+          Hand these to any AI
         </p>
-        <p class="mt-3 rounded-xl border border-border bg-background p-3 font-mono text-[13px] leading-relaxed break-words">
-          {{ prompt }}
+        <p class="mt-2 text-sm text-muted-foreground">
+          One prompt for ChatGPT, Claude, Gemini or any other assistant. It names each
+          component by number, links to its source and explains every step.
         </p>
+        <pre class="mt-3 max-h-80 overflow-auto rounded-xl border border-border bg-background p-3 font-mono text-[12px] leading-relaxed whitespace-pre-wrap text-muted-foreground">{{ prompt }}</pre>
         <div class="mt-3 flex flex-wrap gap-2">
           <button
             type="button"
@@ -29,7 +38,7 @@
             @click="copyAll()"
           >
             <Icon :name="copied ? 'lucide:check' : 'lucide:copy'" class="size-4" />
-            {{ copied ? 'Copied' : 'Copy for Claude' }}
+            {{ copied ? 'Copied' : 'Copy prompt' }}
           </button>
           <button
             type="button"
@@ -66,7 +75,7 @@
       <Icon name="lucide:bookmark" class="mb-3 size-8 text-muted-foreground" />
       <p class="font-serif text-3xl">Start your first collection</p>
       <p class="mt-1 max-w-sm text-sm text-muted-foreground">
-        Press Keep on any card in the showroom. Your picks gather here and in the dock, ready to copy for Claude.
+        Press Keep on any card in the showroom. Your picks gather here and in the dock, ready to copy as one prompt for any AI.
       </p>
       <NuxtLink to="/" class="mt-6 rounded-full bg-foreground px-5 py-2 text-sm font-medium text-background">
         Browse the showroom

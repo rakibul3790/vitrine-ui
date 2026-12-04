@@ -14,7 +14,7 @@
 <template>
   <footer class="border-t border-border">
     <div class="mx-auto max-w-[1400px] px-5 pt-14 pb-32 sm:px-8">
-      <div class="grid gap-10 md:grid-cols-[minmax(0,1.4fr)_1fr_1fr]">
+      <div v-reveal class="grid gap-10 md:grid-cols-[minmax(0,1.4fr)_1fr_1fr]">
         <div>
           <VitrineLogo />
           <p class="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">

@@ -43850,12 +43850,16 @@
         "registry/new-york/paper-color-panels/types.ts"
       ],
       "dependencies": [
-        "@paper-design/shaders"
+        "@paper-design/shaders",
+        "clsx",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "paper-shader-mount"
       ],
-      "localDependencies": [],
+      "localDependencies": [
+        "app/lib/utils.ts"
+      ],
       "props": [
         {
           "name": "colors",
@@ -44018,12 +44022,16 @@
         "registry/new-york/paper-dithering/types.ts"
       ],
       "dependencies": [
-        "@paper-design/shaders"
+        "@paper-design/shaders",
+        "clsx",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "paper-shader-mount"
       ],
-      "localDependencies": [],
+      "localDependencies": [
+        "app/lib/utils.ts"
+      ],
       "props": [
         {
           "name": "color-back",
@@ -44150,12 +44158,16 @@
         "registry/new-york/paper-dot-grid/types.ts"
       ],
       "dependencies": [
-        "@paper-design/shaders"
+        "@paper-design/shaders",
+        "clsx",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "paper-shader-mount"
       ],
-      "localDependencies": [],
+      "localDependencies": [
+        "app/lib/utils.ts"
+      ],
       "props": [
         {
           "name": "color-back",
@@ -44312,12 +44324,16 @@
         "registry/new-york/paper-dot-orbit/types.ts"
       ],
       "dependencies": [
-        "@paper-design/shaders"
+        "@paper-design/shaders",
+        "clsx",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "paper-shader-mount"
       ],
-      "localDependencies": [],
+      "localDependencies": [
+        "app/lib/utils.ts"
+      ],
       "props": [
         {
           "name": "color-back",
@@ -44450,12 +44466,16 @@
         "registry/new-york/paper-fluted-glass/types.ts"
       ],
       "dependencies": [
-        "@paper-design/shaders"
+        "@paper-design/shaders",
+        "clsx",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "paper-shader-mount"
       ],
-      "localDependencies": [],
+      "localDependencies": [
+        "app/lib/utils.ts"
+      ],
       "props": [
         {
           "name": "image",
@@ -44684,12 +44704,16 @@
         "registry/new-york/paper-gem-smoke/types.ts"
       ],
       "dependencies": [
-        "@paper-design/shaders"
+        "@paper-design/shaders",
+        "clsx",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "paper-shader-mount"
       ],
-      "localDependencies": [],
+      "localDependencies": [
+        "app/lib/utils.ts"
+      ],
       "props": [
         {
           "name": "colors",
@@ -44858,12 +44882,16 @@
         "registry/new-york/paper-god-rays/types.ts"
       ],
       "dependencies": [
-        "@paper-design/shaders"
+        "@paper-design/shaders",
+        "clsx",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "paper-shader-mount"
       ],
-      "localDependencies": [],
+      "localDependencies": [
+        "app/lib/utils.ts"
+      ],
       "props": [
         {
           "name": "color-bloom",
@@ -45014,12 +45042,16 @@
         "registry/new-york/paper-grain-gradient/types.ts"
       ],
       "dependencies": [
-        "@paper-design/shaders"
+        "@paper-design/shaders",
+        "clsx",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "paper-shader-mount"
       ],
-      "localDependencies": [],
+      "localDependencies": [
+        "app/lib/utils.ts"
+      ],
       "props": [
         {
           "name": "color-back",
@@ -45152,12 +45184,16 @@
         "registry/new-york/paper-halftone-cmyk/types.ts"
       ],
       "dependencies": [
-        "@paper-design/shaders"
+        "@paper-design/shaders",
+        "clsx",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "paper-shader-mount"
       ],
-      "localDependencies": [],
+      "localDependencies": [
+        "app/lib/utils.ts"
+      ],
       "props": [
         {
           "name": "image",
@@ -45386,12 +45422,16 @@
         "registry/new-york/paper-halftone-dots/types.ts"
       ],
       "dependencies": [
-        "@paper-design/shaders"
+        "@paper-design/shaders",
+        "clsx",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "paper-shader-mount"
       ],
-      "localDependencies": [],
+      "localDependencies": [
+        "app/lib/utils.ts"
+      ],
       "props": [
         {
           "name": "image",
@@ -45566,12 +45606,16 @@
         "registry/new-york/paper-heatmap/types.ts"
       ],
       "dependencies": [
-        "@paper-design/shaders"
+        "@paper-design/shaders",
+        "clsx",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "paper-shader-mount"
       ],
-      "localDependencies": [],
+      "localDependencies": [
+        "app/lib/utils.ts"
+      ],
       "props": [
         {
           "name": "image",
@@ -45716,12 +45760,16 @@
         "registry/new-york/paper-image-dithering/types.ts"
       ],
       "dependencies": [
-        "@paper-design/shaders"
+        "@paper-design/shaders",
+        "clsx",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "paper-shader-mount"
       ],
-      "localDependencies": [],
+      "localDependencies": [
+        "app/lib/utils.ts"
+      ],
       "props": [
         {
           "name": "image",
@@ -45873,12 +45921,16 @@
         "registry/new-york/paper-lens-distortion/types.ts"
       ],
       "dependencies": [
-        "@paper-design/shaders"
+        "@paper-design/shaders",
+        "clsx",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "paper-shader-mount"
       ],
-      "localDependencies": [],
+      "localDependencies": [
+        "app/lib/utils.ts"
+      ],
       "props": [
         {
           "name": "image",
@@ -46101,12 +46153,16 @@
         "registry/new-york/paper-liquid-metal/types.ts"
       ],
       "dependencies": [
-        "@paper-design/shaders"
+        "@paper-design/shaders",
+        "clsx",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "paper-shader-mount"
       ],
-      "localDependencies": [],
+      "localDependencies": [
+        "app/lib/utils.ts"
+      ],
       "props": [
         {
           "name": "color-back",
@@ -46269,12 +46325,16 @@
         "registry/new-york/paper-mesh-gradient/types.ts"
       ],
       "dependencies": [
-        "@paper-design/shaders"
+        "@paper-design/shaders",
+        "clsx",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "paper-shader-mount"
       ],
-      "localDependencies": [],
+      "localDependencies": [
+        "app/lib/utils.ts"
+      ],
       "props": [
         {
           "name": "colors",
@@ -46401,12 +46461,16 @@
         "registry/new-york/paper-metaballs/types.ts"
       ],
       "dependencies": [
-        "@paper-design/shaders"
+        "@paper-design/shaders",
+        "clsx",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "paper-shader-mount"
       ],
-      "localDependencies": [],
+      "localDependencies": [
+        "app/lib/utils.ts"
+      ],
       "props": [
         {
           "name": "color-back",
@@ -46527,12 +46591,16 @@
         "registry/new-york/paper-neuro-noise/types.ts"
       ],
       "dependencies": [
-        "@paper-design/shaders"
+        "@paper-design/shaders",
+        "clsx",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "paper-shader-mount"
       ],
-      "localDependencies": [],
+      "localDependencies": [
+        "app/lib/utils.ts"
+      ],
       "props": [
         {
           "name": "color-front",
@@ -46659,12 +46727,16 @@
         "registry/new-york/paper-perlin-noise/types.ts"
       ],
       "dependencies": [
-        "@paper-design/shaders"
+        "@paper-design/shaders",
+        "clsx",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "paper-shader-mount"
       ],
-      "localDependencies": [],
+      "localDependencies": [
+        "app/lib/utils.ts"
+      ],
       "props": [
         {
           "name": "color-front",
@@ -46803,12 +46875,16 @@
         "registry/new-york/paper-pulsing-border/types.ts"
       ],
       "dependencies": [
-        "@paper-design/shaders"
+        "@paper-design/shaders",
+        "clsx",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "paper-shader-mount"
       ],
-      "localDependencies": [],
+      "localDependencies": [
+        "app/lib/utils.ts"
+      ],
       "props": [
         {
           "name": "color-back",
@@ -47013,12 +47089,16 @@
         "registry/new-york/paper-simplex-noise/types.ts"
       ],
       "dependencies": [
-        "@paper-design/shaders"
+        "@paper-design/shaders",
+        "clsx",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "paper-shader-mount"
       ],
-      "localDependencies": [],
+      "localDependencies": [
+        "app/lib/utils.ts"
+      ],
       "props": [
         {
           "name": "colors",
@@ -47133,12 +47213,16 @@
         "registry/new-york/paper-smoke-ring/types.ts"
       ],
       "dependencies": [
-        "@paper-design/shaders"
+        "@paper-design/shaders",
+        "clsx",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "paper-shader-mount"
       ],
-      "localDependencies": [],
+      "localDependencies": [
+        "app/lib/utils.ts"
+      ],
       "props": [
         {
           "name": "color-back",
@@ -47277,12 +47361,16 @@
         "registry/new-york/paper-spiral/types.ts"
       ],
       "dependencies": [
-        "@paper-design/shaders"
+        "@paper-design/shaders",
+        "clsx",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "paper-shader-mount"
       ],
-      "localDependencies": [],
+      "localDependencies": [
+        "app/lib/utils.ts"
+      ],
       "props": [
         {
           "name": "color-back",
@@ -47439,12 +47527,16 @@
         "registry/new-york/paper-static-mesh-gradient/types.ts"
       ],
       "dependencies": [
-        "@paper-design/shaders"
+        "@paper-design/shaders",
+        "clsx",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "paper-shader-mount"
       ],
-      "localDependencies": [],
+      "localDependencies": [
+        "app/lib/utils.ts"
+      ],
       "props": [
         {
           "name": "colors",
@@ -47595,12 +47687,16 @@
         "registry/new-york/paper-static-radial-gradient/types.ts"
       ],
       "dependencies": [
-        "@paper-design/shaders"
+        "@paper-design/shaders",
+        "clsx",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "paper-shader-mount"
       ],
-      "localDependencies": [],
+      "localDependencies": [
+        "app/lib/utils.ts"
+      ],
       "props": [
         {
           "name": "color-back",
@@ -47769,12 +47865,16 @@
         "registry/new-york/paper-swirl/types.ts"
       ],
       "dependencies": [
-        "@paper-design/shaders"
+        "@paper-design/shaders",
+        "clsx",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "paper-shader-mount"
       ],
-      "localDependencies": [],
+      "localDependencies": [
+        "app/lib/utils.ts"
+      ],
       "props": [
         {
           "name": "color-back",
@@ -47926,12 +48026,16 @@
         "registry/new-york/paper-texture/types.ts"
       ],
       "dependencies": [
-        "@paper-design/shaders"
+        "@paper-design/shaders",
+        "clsx",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "paper-shader-mount"
       ],
-      "localDependencies": [],
+      "localDependencies": [
+        "app/lib/utils.ts"
+      ],
       "props": [
         {
           "name": "image",
@@ -48172,12 +48276,16 @@
         "registry/new-york/paper-voronoi/types.ts"
       ],
       "dependencies": [
-        "@paper-design/shaders"
+        "@paper-design/shaders",
+        "clsx",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "paper-shader-mount"
       ],
-      "localDependencies": [],
+      "localDependencies": [
+        "app/lib/utils.ts"
+      ],
       "props": [
         {
           "name": "colors",
@@ -48316,12 +48424,16 @@
         "registry/new-york/paper-warp/types.ts"
       ],
       "dependencies": [
-        "@paper-design/shaders"
+        "@paper-design/shaders",
+        "clsx",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "paper-shader-mount"
       ],
-      "localDependencies": [],
+      "localDependencies": [
+        "app/lib/utils.ts"
+      ],
       "props": [
         {
           "name": "colors",
@@ -48466,12 +48578,16 @@
         "registry/new-york/paper-water/types.ts"
       ],
       "dependencies": [
-        "@paper-design/shaders"
+        "@paper-design/shaders",
+        "clsx",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "paper-shader-mount"
       ],
-      "localDependencies": [],
+      "localDependencies": [
+        "app/lib/utils.ts"
+      ],
       "props": [
         {
           "name": "image",
@@ -48622,12 +48738,16 @@
         "registry/new-york/paper-waves/types.ts"
       ],
       "dependencies": [
-        "@paper-design/shaders"
+        "@paper-design/shaders",
+        "clsx",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "paper-shader-mount"
       ],
-      "localDependencies": [],
+      "localDependencies": [
+        "app/lib/utils.ts"
+      ],
       "props": [
         {
           "name": "color-front",
@@ -49926,7 +50046,9 @@
         "registry/new-york/area-chart/index.ts",
         "registry/new-york/area-chart/types.ts"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "@vueuse/core"
+      ],
       "registryDependencies": [
         "chart"
       ],
@@ -50083,7 +50205,9 @@
         "registry/new-york/donut-chart/index.ts",
         "registry/new-york/donut-chart/types.ts"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "@vueuse/core"
+      ],
       "registryDependencies": [
         "chart"
       ],
@@ -50370,7 +50494,9 @@
         "registry/new-york/progress-ring/ProgressRing.vue",
         "registry/new-york/progress-ring/types.ts"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "@vueuse/core"
+      ],
       "registryDependencies": [
         "chart"
       ],
@@ -50438,7 +50564,9 @@
         "registry/new-york/radial-gauge/RadialGauge.vue",
         "registry/new-york/radial-gauge/types.ts"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "@vueuse/core"
+      ],
       "registryDependencies": [
         "chart"
       ],
@@ -50530,7 +50658,9 @@
         "registry/new-york/sparkline/Sparkline.vue",
         "registry/new-york/sparkline/types.ts"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "@vueuse/core"
+      ],
       "registryDependencies": [
         "chart"
       ],
@@ -51626,7 +51756,9 @@
         "registry/new-york/kpi-card/KpiCard.vue",
         "registry/new-york/kpi-card/types.ts"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "@vueuse/core"
+      ],
       "registryDependencies": [
         "chart"
       ],

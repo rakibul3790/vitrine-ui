@@ -1,18 +1,21 @@
 <script setup lang="ts">
   import { AnimatePresence, motion } from 'motion-v';
 
-  const { wide, sidebarOpen, closeDrawer } = useUi();
+  const { wide, sidebarOpen, closeDrawer, headerCompact } = useUi();
 </script>
 
 <template>
-  <div class="relative min-h-dvh bg-background text-foreground">
+  <div
+    class="relative min-h-dvh bg-background text-foreground"
+    :style="{ '--header-h': headerCompact ? '56px' : '64px' }"
+  >
     <SiteHeader />
 
     <div class="flex">
       <!-- Docked index on wide screens -->
       <aside
         v-if="wide && sidebarOpen"
-        class="sticky top-16 h-[calc(100dvh-4rem)] w-[288px] shrink-0 border-r border-border"
+        class="sticky top-[var(--header-h)] h-[calc(100dvh-var(--header-h))] w-[288px] shrink-0 border-r border-border transition-[top,height] duration-500 ease-[cubic-bezier(.2,.7,.2,1)]"
         aria-label="Index"
       >
         <SideMenu />

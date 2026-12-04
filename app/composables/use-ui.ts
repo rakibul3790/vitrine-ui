@@ -6,6 +6,8 @@ const sidebarPref = useLocalStorage<boolean | null>('vitrine:sidebar', null);
 const expanded = useLocalStorage<string[]>('vitrine:sections', []);
 const paletteOpen = ref(false);
 const mobileMenu = ref(false);
+// The header slims down and lines up with the showroom once you scroll past the hero.
+const headerCompact = ref(false);
 
 export function useUi() {
   const wide = useMediaQuery('(min-width: 1024px)');
@@ -58,5 +60,6 @@ export function useUi() {
     collapseAll,
     expanded,
     paletteOpen,
+    headerCompact,
   };
 }
