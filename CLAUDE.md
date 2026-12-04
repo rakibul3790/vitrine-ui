@@ -58,7 +58,7 @@ so give the parent a real height, and keep in mind browsers allow only about
 | `app/components/content/Demo*.vue` | Live demos the showroom renders, with Tweakpane controls. |
 | `app/components/site/`, `app/pages/` | The showroom website itself. |
 | `scripts/build-catalog.mjs` | Builds `catalog.json` from docs + registry. |
-| `scripts/ready.json` | Slugs whose live preview is switched on (`"all"` = every one). |
+| `scripts/ready.json` | Slugs whose live preview is switched on (`"all"` = every one). See `ENABLE-PREVIEWS.md` to switch the rest on. |
 
 ## Numbers are permanent
 

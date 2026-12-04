@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "nuxt dev",
-    "build": "nuxt generate",
+    "build": "node scripts/build-catalog.mjs && nuxt generate",
     "preview": "nuxt preview",
     "catalog": "node scripts/build-catalog.mjs",
     "postinstall": "nuxt prepare"
