@@ -126,3 +126,13 @@ html {
   .reveal:not(.is-revealed) { opacity: 1; }
   .reveal.is-revealed, .scroll-cue { animation: none; }
 }
+
+/* Theme switch: the new theme is revealed with a clip-path circle (see SiteHeader). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  z-index: 9999;
+}

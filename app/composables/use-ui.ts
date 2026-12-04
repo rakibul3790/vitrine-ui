@@ -1,8 +1,9 @@
 import { useLocalStorage, useMediaQuery } from '@vueuse/core';
 
 // Shared UI state: the side menu, its open sections, and the search palette.
-// Remembered per browser so the menu stays how you left it.
-const sidebarPref = useLocalStorage<boolean | null>('vitrine:sidebar', null);
+// The menu starts closed on every visit so the home page comes first; the
+// open sections are remembered per browser.
+const sidebarPref = ref(false);
 const expanded = useLocalStorage<string[]>('vitrine:sections', []);
 const paletteOpen = ref(false);
 const mobileMenu = ref(false);
@@ -12,12 +13,11 @@ const headerCompact = ref(false);
 export function useUi() {
   const wide = useMediaQuery('(min-width: 1024px)');
 
-  // Desktop: a docked column, open unless you closed it.
-  // Narrow screens: a drawer that opens on demand.
-  const sidebarOpen = computed(() => (wide.value ? (sidebarPref.value ?? true) : mobileMenu.value));
+  // Desktop: a docked column. Narrow screens: a drawer. Both open on demand.
+  const sidebarOpen = computed(() => (wide.value ? sidebarPref.value : mobileMenu.value));
 
   function toggleSidebar() {
-    if (wide.value) sidebarPref.value = !(sidebarPref.value ?? true);
+    if (wide.value) sidebarPref.value = !sidebarPref.value;
     else mobileMenu.value = !mobileMenu.value;
   }
 

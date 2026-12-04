@@ -46,8 +46,39 @@
     }
   });
 
-  function setTheme(mode: 'light' | 'dark') {
+  // One click flips to the other theme. Where the browser supports view
+  // transitions, the new theme spreads out in a circle from the click.
+  type WithTransition = Document & {
+    startViewTransition?: (cb: () => void | Promise<void>) => { ready: Promise<void> };
+  };
+
+  function applyTheme(mode: 'light' | 'dark') {
     colorMode.preference = mode;
+    const root = document.documentElement;
+    root.classList.toggle('dark', mode === 'dark');
+    root.classList.toggle('light', mode === 'light');
+  }
+
+  async function toggleTheme(e: MouseEvent) {
+    const next = dark.value ? 'light' : 'dark';
+    const doc = document as WithTransition;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!doc.startViewTransition || reduce) return applyTheme(next);
+
+    const box = (e.currentTarget as HTMLElement).getBoundingClientRect();
+    const x = e.clientX || box.left + box.width / 2;
+    const y = e.clientY || box.top + box.height / 2;
+    const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+
+    const t = doc.startViewTransition(async () => {
+      applyTheme(next);
+      await nextTick();
+    });
+    await t.ready;
+    document.documentElement.animate(
+      { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+      { duration: 700, easing: 'cubic-bezier(.65,0,.35,1)', pseudoElement: '::view-transition-new(root)' },
+    );
   }
 </script>
 
@@ -129,43 +160,47 @@
           <Icon name="simple-icons:github" class="size-[17px]" />
         </a>
 
-        <!-- Theme switch -->
-        <div
-          class="relative hidden h-9 items-center rounded-full border border-border p-[3px] sm:flex"
-          role="group"
-          aria-label="Theme"
+        <!-- Theme switch: one button, flips to the other mode -->
+        <button
+          type="button"
+          class="group relative hidden h-9 w-[64px] items-center rounded-full border border-border p-[3px] transition-colors hover:border-foreground/30 sm:flex"
+          role="switch"
+          :aria-checked="dark"
+          :aria-label="dark ? 'Switch to light mode' : 'Switch to dark mode'"
+          :title="dark ? 'Switch to light mode' : 'Switch to dark mode'"
+          @click="toggleTheme"
         >
           <span
             :class="[
-              'absolute top-[3px] left-[3px] size-[28px] rounded-full bg-foreground shadow-sm transition-transform duration-300 ease-out',
+              'absolute top-[3px] left-[3px] size-[28px] rounded-full bg-foreground shadow-sm transition-transform duration-500 ease-[cubic-bezier(.34,1.56,.64,1)] group-active:scale-90',
               dark ? 'translate-x-[28px]' : 'translate-x-0',
             ]"
             aria-hidden="true"
           ></span>
-          <button
-            type="button"
-            :class="['relative z-10 grid size-[28px] place-items-center rounded-full transition-colors', !dark ? 'text-background' : 'text-muted-foreground hover:text-foreground']"
-            aria-label="Light mode"
-            :aria-pressed="!dark"
-            @click="setTheme('light')"
+          <span
+            :class="[
+              'relative z-10 grid size-[28px] place-items-center rounded-full transition-[color,transform] duration-500 ease-[cubic-bezier(.34,1.56,.64,1)]',
+              !dark ? 'rotate-0 text-background' : '-rotate-90 text-muted-foreground group-hover:text-foreground',
+            ]"
+            aria-hidden="true"
           >
             <Icon name="lucide:sun" class="size-[15px]" />
-          </button>
-          <button
-            type="button"
-            :class="['relative z-10 grid size-[28px] place-items-center rounded-full transition-colors', dark ? 'text-background' : 'text-muted-foreground hover:text-foreground']"
-            aria-label="Dark mode"
-            :aria-pressed="dark"
-            @click="setTheme('dark')"
+          </span>
+          <span
+            :class="[
+              'relative z-10 grid size-[28px] place-items-center rounded-full transition-[color,transform] duration-500 ease-[cubic-bezier(.34,1.56,.64,1)]',
+              dark ? 'rotate-0 text-background' : 'rotate-90 text-muted-foreground group-hover:text-foreground',
+            ]"
+            aria-hidden="true"
           >
             <Icon name="lucide:moon" class="size-[15px]" />
-          </button>
-        </div>
+          </span>
+        </button>
         <button
           type="button"
           class="grid size-9 place-items-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground sm:hidden"
           :aria-label="dark ? 'Switch to light mode' : 'Switch to dark mode'"
-          @click="setTheme(dark ? 'light' : 'dark')"
+          @click="toggleTheme"
         >
           <Icon :name="dark ? 'lucide:sun' : 'lucide:moon'" class="size-[17px]" />
         </button>
