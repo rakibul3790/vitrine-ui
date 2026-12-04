@@ -100,5 +100,12 @@
   "hold-button",
   "interactive-hover-button",
   "pulsating-button",
-  "sling-button"
+  "sling-button",
+  "beeswarm-chart",
+  "donut-chart",
+  "iso-stacked-bars",
+  "pattern-donut",
+  "progress-ring",
+  "radial-gauge",
+  "sparkline"
 ]
