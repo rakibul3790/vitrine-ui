@@ -1,0 +1,107 @@
+/* Vitrine — showroom chrome.
+   Paper and ink with a single cobalt accent. The `html:root` / `html.dark`
+   selectors outrank main.css, so the library's own tokens (background,
+   border, muted…) take the same warm palette and the demos sit in it. */
+
+html:root {
+  --background: oklch(0.962 0.006 85);
+  --foreground: oklch(0.2 0.006 70);
+  --card: oklch(0.985 0.004 85);
+  --card-foreground: oklch(0.2 0.006 70);
+  --popover: oklch(0.985 0.004 85);
+  --popover-foreground: oklch(0.2 0.006 70);
+  --secondary: oklch(0.93 0.007 85);
+  --secondary-foreground: oklch(0.2 0.006 70);
+  --muted: oklch(0.93 0.007 85);
+  --muted-foreground: oklch(0.5 0.01 70);
+  --accent: oklch(0.93 0.007 85);
+  --accent-foreground: oklch(0.2 0.006 70);
+  --border: oklch(0.885 0.008 85);
+  --input: oklch(0.885 0.008 85);
+  --sidebar: oklch(0.962 0.006 85);
+  --sidebar-border: oklch(0.885 0.008 85);
+
+  --brand: oklch(0.46 0.24 266);
+  --brand-soft: oklch(0.46 0.24 266 / 0.08);
+  --brand-line: oklch(0.46 0.24 266 / 0.35);
+  --brand-ink: oklch(0.99 0 0);
+  --stage: oklch(0.935 0.007 85);
+  --ink-dot: #1d1b17;
+  --glow-dot: #2b36e8;
+}
+
+html.dark {
+  --background: oklch(0.155 0.003 80);
+  --foreground: oklch(0.93 0.008 85);
+  --card: oklch(0.185 0.003 80);
+  --card-foreground: oklch(0.93 0.008 85);
+  --popover: oklch(0.2 0.003 80);
+  --popover-foreground: oklch(0.93 0.008 85);
+  --secondary: oklch(0.225 0.004 80);
+  --secondary-foreground: oklch(0.93 0.008 85);
+  --muted: oklch(0.225 0.004 80);
+  --muted-foreground: oklch(0.66 0.01 80);
+  --accent: oklch(0.225 0.004 80);
+  --accent-foreground: oklch(0.93 0.008 85);
+  --border: oklch(0.27 0.004 80);
+  --input: oklch(0.27 0.004 80);
+  --sidebar: oklch(0.155 0.003 80);
+  --sidebar-border: oklch(0.27 0.004 80);
+
+  --brand: oklch(0.72 0.14 272);
+  --brand-soft: oklch(0.72 0.14 272 / 0.1);
+  --brand-line: oklch(0.72 0.14 272 / 0.35);
+  --brand-ink: oklch(0.16 0.01 270);
+  --stage: oklch(0.135 0.003 80);
+  --ink-dot: #ece8e0;
+  --glow-dot: #8f98ff;
+}
+
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-line: var(--brand-line);
+  --color-brand-ink: var(--brand-ink);
+  --color-stage: var(--stage);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: var(--brand);
+  color: var(--brand-ink);
+}
+
+/* Small caps label: museum-card metadata. */
+.label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Fine diagonal hatching for exhibits without a live preview. */
+.hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    color-mix(in oklch, var(--foreground) 6%, transparent) 0 1px,
+    transparent 1px 9px
+  );
+}
+
+/* Dotted leader between a contents entry and its page number. */
+.leader {
+  flex: 1;
+  min-width: 1.5rem;
+  border-bottom: 1px dotted color-mix(in oklch, var(--foreground) 28%, transparent);
+  transform: translateY(-0.3em);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
