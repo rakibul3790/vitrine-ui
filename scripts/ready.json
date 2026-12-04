@@ -92,5 +92,13 @@
   "sticker-peel",
   "strands",
   "swarm-cursor",
-  "target-cursor"
+  "target-cursor",
+  "chaos-button",
+  "fizzy-button",
+  "flying-button",
+  "fuse-button",
+  "hold-button",
+  "interactive-hover-button",
+  "pulsating-button",
+  "sling-button"
 ]
