@@ -107,5 +107,22 @@
   "pattern-donut",
   "progress-ring",
   "radial-gauge",
-  "sparkline"
+  "sparkline",
+  "aura-speed-test",
+  "aura-stability",
+  "backup-reserve",
+  "clean-table",
+  "control-card",
+  "data-table",
+  "device-pairing",
+  "downtime-log",
+  "equipment-panel",
+  "kpi-carousel",
+  "operating-mode-dial",
+  "power-monitor",
+  "productivity-dashboard",
+  "range-calendar",
+  "self-powered-gauge",
+  "status-panel",
+  "usage-meter"
 ]
